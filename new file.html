@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aterna Horology – Precision in Every Second. Elegance in Every Detail.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-dark:    #0F0F0F; /* Deepest Midnight */
+      --bg-card:    #1A1A1A; /* Matte Black */
+      --accent:     #D4AF37; /* Champagne Gold */
+      --accent-h:   #F1D279; /* Light Gold */
+      --text-main:  #E5E5E5; /* Soft White */
+      --text-dim:   #A0A0A0; /* Muted Grey */
+      --radius-sm:  8px;
+      --radius-lg:  20px;
+      --shadow:     0 10px 40px rgba(0,0,0,0.5);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLL FADE-IN ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ══════════════════════════════════════════
+        NAV
+    ══════════════════════════════════════════ */
+    nav {
+      position: fixed;
+      top: 0; right: 0; left: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 60px;
+      background: rgba(15,15,15,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(212,175,55,0.1);
+      transition: 0.3s;
+    }
+    nav.scrolled { padding: 15px 60px; border-bottom: 1px solid var(--accent); }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a {
+      font-family: 'Poppins', sans-serif;
+      font-size: .85rem;
+      font-weight: 500;
+      color: var(--text-dim);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      transition: 0.3s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ══════════════════════════════════════════
+        BUTTONS
+    ══════════════════════════════════════════ */
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #000;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: .85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 16px 40px;
+      border-radius: 4px; /* Sharper, more executive look */
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .btn:hover { background: var(--accent-h); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+    .btn-outline:hover { background: var(--accent); color: #000; }
+
+    /* ══════════════════════════════════════════
+        HERO
+    ══════════════════════════════════════════ */
+    #home {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      /* IMAGE: Luxury Watch Collection */
+      background-image: url('https://images.unsplash.com/photo-1547996160-81dfa63595dd?q=80&w=2000&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.4);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      padding: 0 80px;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 8vw, 6rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .hero-tagline {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.1rem;
+      color: var(--accent);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 30px;
+    }
+    .hero-actions { display: flex; gap: 20px; }
+
+    /* ══════════════════════════════════════════
+        STATS
+    ══════════════════════════════════════════ */
+    .stats-strip {
+      background: var(--bg-card);
+      padding: 40px 0;
+      display: flex;
+      justify-content: center;
+      gap: 100px;
+      border-bottom: 1px solid rgba(212,175,55,0.1);
+    }
+    .stat { text-align: center; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--accent); }
+    .stat-label { font-size: .7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-dim); }
+
+    /* ══════════════════════════════════════════
+        FEATURE SECTION (SINGLE WATCH)
+    ══════════════════════════════════════════ */
+    .feature-section {
+      position: relative;
+      height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #050505;
+    }
+    .feature-img {
+      position: absolute;
+      width: 100%; height: 100%;
+      /* IMAGE: Single Luxury Watch Macro */
+      background-image: url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=2000&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      filter: grayscale(1) brightness(0.5);
+    }
+    .feature-content {
+      position: relative;
+      text-align: center;
+      z-index: 2;
+    }
+    .feature-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: var(--text-main);
+    }
+    .feature-text span { color: var(--accent); font-style: italic; }
+
+    /* ══════════════════════════════════════════
+        ABOUT US (MANNAT MISRA)
+    ══════════════════════════════════════════ */
+    #about-us { padding: 120px 80px; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .about-img img {
+      width: 100%;
+      border-radius: 4px;
+      filter: sepia(0.2) contrast(1.1);
+      box-shadow: 20px 20px 0px var(--accent);
+    }
+    .section-label { color: var(--accent); text-transform: uppercase; letter-spacing: 3px; font-size: .8rem; margin-bottom: 20px; display: block; }
+    .section-heading { font-family: 'Playfair Display', serif; font-size: 3.5rem; line-height: 1.2; margin-bottom: 30px; }
+    .about-text p { color: var(--text-dim); line-height: 1.8; margin-bottom: 20px; font-size: 1.05rem; }
+
+    /* ══════════════════════════════════════════
+        BUY NOW (COLLECTIONS)
+    ══════════════════════════════════════════ */
+    #buy-now { padding: 120px 0; background: #111; }
+    .slider-track {
+      display: flex;
+      gap: 30px;
+      padding: 40px 80px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .product-card {
+      flex: 0 0 350px;
+      background: var(--bg-card);
+      padding-bottom: 30px;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: 0.4s;
+    }
+    .product-card:hover { border-color: var(--accent); }
+    .product-img { height: 400px; overflow: hidden; }
+    .product-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+    .product-card:hover img { transform: scale(1.1); }
+    .product-info { padding: 25px; text-align: center; }
+    .product-name { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 10px; }
+    .product-price { color: var(--accent); font-weight: 700; font-size: 1.2rem; }
+
+    /* ══════════════════════════════════════════
+        CONTACT
+    ══════════════════════════════════════════ */
+    #contact-us { padding: 120px 80px; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; max-width: 1100px; margin: 0 auto; }
+    .contact-form { background: var(--bg-card); padding: 50px; border-radius: 4px; }
+    .form-group { margin-bottom: 25px; }
+    .form-group label { display: block; font-size: .75rem; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--text-dim);
+      color: white;
+      padding: 10px 0;
+      outline: none;
+      transition: 0.3s;
+    }
+    .form-group input:focus { border-bottom-color: var(--accent); }
+
+    footer { padding: 60px; text-align: center; background: #000; border-top: 1px solid rgba(212,175,55,0.1); }
+    .footer-copy { font-size: .8rem; color: var(--text-dim); letter-spacing: 1px; }
+
+    @media (max-width: 768px) {
+      nav { padding: 20px; }
+      .nav-links { display: none; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-content { padding: 0 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <a href="#home" class="nav-logo">ATERNA<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about-us">About Us</a></li>
+      <li><a href="#buy-now">Buy Now</a></li>
+      <li><a href="#contact-us">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <section id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-content reveal">
+      <p class="hero-tagline">Exquisite Craftsmanship</p>
+      <h1 class="hero-title">Timeless<br>Precision.</h1>
+      <div class="hero-actions">
+        <a href="#buy-now" class="btn">View Collection</a>
+        <a href="#about-us" class="btn btn-outline">Our Heritage</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-strip">
+    <div class="stat"><div class="stat-num">1892</div><div class="stat-label">Est. Year</div></div>
+    <div class="stat"><div class="stat-num">24</div><div class="stat-label">Jewel Movements</div></div>
+    <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Master Boutiques</div></div>
+  </div>
+
+  <div class="feature-section reveal">
+    <div class="feature-img"></div>
+    <div class="feature-content">
+      <h2 class="feature-text">Engineered for <span>Infinity.</span></h2>
+    </div>
+  </div>
+
+  <section id="about-us">
+    <div class="about-grid">
+      <div class="about-img reveal">
+        <img src="https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?q=80&w=1000&auto=format&fit=crop" alt="Watchmaking Art" />
+      </div>
+      <div class="about-text reveal">
+        <span class="section-label">The Founder's Vision</span>
+        <h2 class="section-heading">The Story of<br>Mannat Misra</h2>
+        <p>Before Aterna, <strong>Mannat Misra</strong> was obsessed with the concept of the "Golden Ratio." While her early career flourished in design, she found her true calling in the rhythmic heartbeat of mechanical movements. She believed that a watch shouldn't just tell time—it should command it.</p>
+        <p>Leaving behind the world of fast-paced trends, Mannat dedicated years to studying the intricate art of Swiss horology. She envisioned a brand where the complexity of the interior was matched only by the elegance of the exterior.</p>
+        <p>Aterna Horology is the culmination of that dream—a testament to the belief that true luxury is found in the seconds we choose to cherish.</p>
+        <a href="#contact-us" class="btn-outline btn" style="margin-top:20px;">Read More</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="buy-now">
+    <div style="text-align: center; margin-bottom: 60px;" class="reveal">
+      <span class="section-label">Collections</span>
+      <h2 class="section-heading">Curated Timepieces</h2>
+    </div>
+
+    <div class="slider-track">
+      <div class="product-card reveal">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?q=80&w=800&auto=format&fit=crop" alt="The Chrono" />
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">The Heritage Chrono</h3>
+          <p style="color:var(--text-dim); font-size:.8rem; margin-bottom:15px;">Sapphire crystal, mechanical movement.</p>
+          <p class="product-price">₹12,500</p>
+          <button class="btn" style="width:100%; margin-top:20px;">Pre-Order</button>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?q=80&w=800&auto=format&fit=crop" alt="The Minimalist" />
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">The Noir Minimalist</h3>
+          <p style="color:var(--text-dim); font-size:.8rem; margin-bottom:15px;">Matte black finish, Italian leather strap.</p>
+          <p class="product-price">₹4,500</p>
+          <button class="btn" style="width:100%; margin-top:20px;">Pre-Order</button>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?q=80&w=800&auto=format&fit=crop" alt="The Rose Gold" />
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Rose Gold Executive</h3>
+          <p style="color:var(--text-dim); font-size:.8rem; margin-bottom:15px;">18k Rose Gold plating, ceramic bezel.</p>
+          <p class="product-price">₹22,000</p>
+          <button class="btn" style="width:100%; margin-top:20px;">Pre-Order</button>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1533139502658-0198f920d8e8?q=80&w=800&auto=format&fit=crop" alt="The Diver" />
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Deep Sea Diver</h3>
+          <p style="color:var(--text-dim); font-size:.8rem; margin-bottom:15px;">200m water resistance, luminous dial.</p>
+          <p class="product-price">₹8,900</p>
+          <button class="btn" style="width:100%; margin-top:20px;">Pre-Order</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact-us">
+    <div class="contact-grid">
+      <div class="reveal">
+        <span class="section-label">Connect</span>
+        <h2 class="section-heading">Expert<br>Consultation</h2>
+        <p>Visit our flagship boutique or speak with a horology specialist to find the timepiece that defines you.</p>
+        <p style="color:var(--accent);">+91 9810 123 456</p>
+      </div>
+      <div class="contact-form reveal">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Enter name">
+        </div>
+        <div class="form-group">
+          <label>Inquiry Type</label>
+          <input type="text" placeholder="e.g. Bespoke Customization">
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea rows="4"></textarea>
+        </div>
+        <button class="btn" style="width:100%">Send Inquiry</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="nav-logo" style="margin-bottom: 20px;">ATERNA<span>.</span></p>
+    <p class="footer-copy">© 2026 Aterna Horology. Crafting legacies, one second at a time.</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+  </script>
+</body>
+</html>
